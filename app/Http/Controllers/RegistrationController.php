@@ -2,11 +2,16 @@
 
 namespace App\Http\Controllers;
 
+<<<<<<< HEAD
 use App\Mail\RegistrationConfirmation;
 use App\Models\Event;
 use App\Models\Registration;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Mail;
+=======
+use App\Models\Event;
+use Illuminate\Support\Facades\DB;
+>>>>>>> cd7b006f4296d15abf02673323cd3111028d8ab2
 
 class RegistrationController extends Controller
 {
@@ -21,6 +26,7 @@ class RegistrationController extends Controller
         return view('registrations.index', compact('events'));
     }
 
+<<<<<<< HEAD
     /** The student's ticket with its QR code. */
     public function ticket(Event $event)
     {
@@ -38,6 +44,8 @@ class RegistrationController extends Controller
         return view('registrations.ticket', compact('event', 'registration'));
     }
 
+=======
+>>>>>>> cd7b006f4296d15abf02673323cd3111028d8ab2
     public function store(Event $event)
     {
         $user = auth()->user();
@@ -61,10 +69,13 @@ class RegistrationController extends Controller
             return null;
         });
 
+<<<<<<< HEAD
         if (! $error) {
             $this->sendConfirmation($event, $user);
         }
 
+=======
+>>>>>>> cd7b006f4296d15abf02673323cd3111028d8ab2
         return back()->with($error ? 'error' : 'success', $error ?? 'You are registered. See you there!');
     }
 
@@ -74,6 +85,7 @@ class RegistrationController extends Controller
 
         return back()->with('success', 'Your registration was cancelled.');
     }
+<<<<<<< HEAD
 
     /** A mail failure must never undo or block a successful registration. */
     private function sendConfirmation(Event $event, $user): void
@@ -89,4 +101,6 @@ class RegistrationController extends Controller
             report($e);
         }
     }
+=======
+>>>>>>> cd7b006f4296d15abf02673323cd3111028d8ab2
 }

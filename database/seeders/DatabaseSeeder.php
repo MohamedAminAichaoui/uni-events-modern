@@ -117,7 +117,10 @@ class DatabaseSeeder extends Seeder
         ]);
 
         $student->registeredEvents()->attach($fair->id);
+<<<<<<< HEAD
 
         $this->call(StudentSeeder::class);
+=======
+>>>>>>> cd7b006f4296d15abf02673323cd3111028d8ab2
     }
 }

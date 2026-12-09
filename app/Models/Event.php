@@ -12,7 +12,11 @@ class Event extends Model
 {
     protected $fillable = [
         'title', 'description', 'start_date', 'end_date', 'location',
+<<<<<<< HEAD
         'capacity', 'category_id', 'club_id', 'created_by', 'poster_path',
+=======
+        'capacity', 'category_id', 'club_id', 'created_by',
+>>>>>>> cd7b006f4296d15abf02673323cd3111028d8ab2
     ];
 
     protected function casts(): array
@@ -46,7 +50,11 @@ class Event extends Model
 
     public function attendees(): BelongsToMany
     {
+<<<<<<< HEAD
         return $this->belongsToMany(User::class, 'registrations')->withPivot('checked_in_at')->withTimestamps();
+=======
+        return $this->belongsToMany(User::class, 'registrations')->withTimestamps();
+>>>>>>> cd7b006f4296d15abf02673323cd3111028d8ab2
     }
 
     public function scopeUpcoming(Builder $query): Builder
@@ -54,11 +62,14 @@ class Event extends Model
         return $query->where('end_date', '>=', now());
     }
 
+<<<<<<< HEAD
     public function posterUrl(): ?string
     {
         return $this->poster_path ? asset('storage/'.$this->poster_path) : null;
     }
 
+=======
+>>>>>>> cd7b006f4296d15abf02673323cd3111028d8ab2
     public function organizerName(): string
     {
         return $this->club?->name ?? 'University administration';

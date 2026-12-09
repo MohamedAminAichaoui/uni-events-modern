@@ -9,6 +9,7 @@
         <textarea id="description" name="description" rows="5" required class="w-full border rounded px-3 py-2">{{ old('description', $event->description) }}</textarea>
     </div>
 
+<<<<<<< HEAD
     <div class="md:col-span-2">
         <label class="block text-sm font-medium mb-1" for="poster">Event poster (JPG, PNG or WebP; max 5 MB)</label>
         <input id="poster" type="file" name="poster" accept="image/jpeg,image/png,image/webp" class="w-full border rounded px-3 py-2">
@@ -18,6 +19,8 @@
         @endif
     </div>
 
+=======
+>>>>>>> cd7b006f4296d15abf02673323cd3111028d8ab2
     <div>
         <label class="block text-sm font-medium mb-1" for="start_date">Starts</label>
         <input id="start_date" type="datetime-local" name="start_date" value="{{ old('start_date', $event->start_date?->format('Y-m-d\TH:i')) }}" required class="w-full border rounded px-3 py-2">

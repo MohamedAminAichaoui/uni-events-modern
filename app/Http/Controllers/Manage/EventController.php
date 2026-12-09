@@ -7,8 +7,11 @@ use App\Models\Category;
 use App\Models\Club;
 use App\Models\Event;
 use Illuminate\Http\Request;
+<<<<<<< HEAD
 use Illuminate\Support\Facades\Storage;
 use RuntimeException;
+=======
+>>>>>>> cd7b006f4296d15abf02673323cd3111028d8ab2
 
 class EventController extends Controller
 {
@@ -39,6 +42,7 @@ class EventController extends Controller
         $data = $this->validated($request);
         $data['club_id'] = auth()->user()->isAdmin() ? ($request->input('club_id') ?: null) : auth()->user()->club_id;
         $data['created_by'] = auth()->id();
+<<<<<<< HEAD
         if ($request->hasFile('poster')) {
             $posterPath = $request->file('poster')->store('event-posters', 'public');
             if ($posterPath === false) {
@@ -46,6 +50,8 @@ class EventController extends Controller
             }
             $data['poster_path'] = $posterPath;
         }
+=======
+>>>>>>> cd7b006f4296d15abf02673323cd3111028d8ab2
 
         Event::create($data);
 
@@ -80,6 +86,7 @@ class EventController extends Controller
             unset($data['club_id']); // a club manager cannot move an event to another club
         }
 
+<<<<<<< HEAD
         $oldPosterPath = $event->poster_path;
         if ($request->hasFile('poster')) {
             $posterPath = $request->file('poster')->store('event-posters', 'public');
@@ -95,6 +102,9 @@ class EventController extends Controller
                 throw new RuntimeException('The previous event poster could not be deleted.');
             }
         }
+=======
+        $event->update($data);
+>>>>>>> cd7b006f4296d15abf02673323cd3111028d8ab2
 
         return redirect()->route('manage.events.index')->with('success', 'Event updated.');
     }
@@ -103,18 +113,26 @@ class EventController extends Controller
     {
         $this->authorizeEvent($event);
 
+<<<<<<< HEAD
         $posterPath = $event->poster_path;
         $event->delete();
         if ($posterPath && ! Storage::disk('public')->delete($posterPath)) {
             throw new RuntimeException('The event poster could not be deleted.');
         }
+=======
+        $event->delete();
+>>>>>>> cd7b006f4296d15abf02673323cd3111028d8ab2
 
         return redirect()->route('manage.events.index')->with('success', 'Event deleted.');
     }
 
     private function validated(Request $request): array
     {
+<<<<<<< HEAD
         $data = $request->validate([
+=======
+        return $request->validate([
+>>>>>>> cd7b006f4296d15abf02673323cd3111028d8ab2
             'title' => ['required', 'string', 'max:255'],
             'description' => ['required', 'string'],
             'start_date' => ['required', 'date'],
@@ -123,11 +141,15 @@ class EventController extends Controller
             'capacity' => ['required', 'integer', 'min:1'],
             'category_id' => ['required', 'exists:categories,id'],
             'club_id' => ['nullable', 'exists:clubs,id'],
+<<<<<<< HEAD
             'poster' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
         ]);
         unset($data['poster']);
 
         return $data;
+=======
+        ]);
+>>>>>>> cd7b006f4296d15abf02673323cd3111028d8ab2
     }
 
     private function formData(Event $event): array

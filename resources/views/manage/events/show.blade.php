@@ -2,6 +2,7 @@
 @section('title', 'Attendees')
 
 @section('content')
+<<<<<<< HEAD
 @php($checkedIn = $event->attendees->filter(fn ($attendee) => $attendee->pivot->checked_in_at)->count())
 <a href="{{ route('manage.events.index') }}" class="text-sm text-indigo-600 hover:underline">&larr; Manage events</a>
 
@@ -18,13 +19,27 @@
 </div>
 
 <div class="mt-6 bg-white rounded-lg shadow-sm overflow-x-auto">
+=======
+<a href="{{ route('manage.events.index') }}" class="text-sm text-indigo-600 hover:underline">&larr; Manage events</a>
+
+<h1 class="text-3xl font-bold mt-3">{{ $event->title }}</h1>
+<p class="text-slate-500 mb-6">
+    {{ $event->organizerName() }} &middot; {{ $event->start_date->format('D, M j Y · H:i') }} &middot; {{ $event->location }}
+    &middot; {{ $event->registrations_count }} / {{ $event->capacity }} registered
+</p>
+
+<div class="bg-white rounded-lg shadow-sm overflow-x-auto">
+>>>>>>> cd7b006f4296d15abf02673323cd3111028d8ab2
     <table class="w-full text-sm text-left">
         <thead class="bg-slate-100 text-slate-600">
             <tr>
                 <th class="px-4 py-3">Name</th>
                 <th class="px-4 py-3">Email</th>
                 <th class="px-4 py-3">Registered on</th>
+<<<<<<< HEAD
                 <th class="px-4 py-3">Check-in</th>
+=======
+>>>>>>> cd7b006f4296d15abf02673323cd3111028d8ab2
             </tr>
         </thead>
         <tbody class="divide-y">
@@ -33,6 +48,7 @@
                     <td class="px-4 py-3 font-medium">{{ $attendee->name }}</td>
                     <td class="px-4 py-3">{{ $attendee->email }}</td>
                     <td class="px-4 py-3">{{ $attendee->pivot->created_at->format('M j Y · H:i') }}</td>
+<<<<<<< HEAD
                     <td class="px-4 py-3">
                         @if($attendee->pivot->checked_in_at)
                             <span class="rounded-full bg-emerald-50 px-3 py-1 text-xs font-bold text-emerald-700">Checked in</span>
@@ -43,6 +59,11 @@
                 </tr>
             @empty
                 <tr><td colspan="4" class="px-4 py-6 text-center text-slate-500">Nobody has registered yet.</td></tr>
+=======
+                </tr>
+            @empty
+                <tr><td colspan="3" class="px-4 py-6 text-center text-slate-500">Nobody has registered yet.</td></tr>
+>>>>>>> cd7b006f4296d15abf02673323cd3111028d8ab2
             @endforelse
         </tbody>
     </table>

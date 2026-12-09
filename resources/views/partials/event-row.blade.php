@@ -1,6 +1,7 @@
 @php($muted = $muted ?? false)
 <a href="{{ route('events.show', $event) }}" data-event data-title="{{ strtolower($event->title.' '.$event->organizerName().' '.$event->location) }}" data-cat="{{ $event->category->id }}"
    class="card reveal group flex flex-col p-5 {{ $muted ? 'opacity-60' : '' }}">
+<<<<<<< HEAD
     <div class="relative mb-4 h-44 w-full overflow-hidden rounded-xl bg-gradient-to-br from-navy to-indigo-500">
         @if($event->poster_path)
             <img src="{{ $event->posterUrl() }}" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl">
@@ -9,6 +10,8 @@
             <div class="flex h-full w-full items-center justify-center text-5xl font-extrabold text-gold-400/70">{{ strtoupper(substr($event->category->name, 0, 1)) }}</div>
         @endif
     </div>
+=======
+>>>>>>> cd7b006f4296d15abf02673323cd3111028d8ab2
     <div class="flex items-start gap-4">
         <div class="shrink-0 w-16 h-[72px] rounded-2xl bg-gradient-to-br from-navy to-indigo-500 text-center flex flex-col justify-center shadow-lg shadow-navy/20 group-hover:scale-105 transition">
             <span class="text-xs font-bold uppercase tracking-wider text-gold-400">{{ $event->start_date->format('M') }}</span>
