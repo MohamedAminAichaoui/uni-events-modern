@@ -16,9 +16,12 @@
             <label class="block text-sm font-medium mb-1" for="password">Password</label>
             <input id="password" type="password" name="password" required autocomplete="current-password" class="w-full px-4 py-3">
         </div>
-        <label class="flex items-center gap-2 text-sm">
-            <input type="checkbox" name="remember"> Keep me logged in
-        </label>
+        <div class="flex items-center justify-between gap-3 text-sm">
+            <label class="flex items-center gap-2">
+                <input type="checkbox" name="remember"> Keep me logged in
+            </label>
+            <a href="{{ route('password.request') }}" class="text-navy font-semibold underline">Forgot your password?</a>
+        </div>
         <button class="w-full rounded-xl bg-navy text-white font-semibold px-4 py-3 hover:bg-indigo-500 transition">Log in</button>
     </form>
     <p class="mt-6 text-sm text-slate-600">No account yet? <a href="{{ route('register') }}" class="text-navy font-semibold underline">Create a student account</a></p>

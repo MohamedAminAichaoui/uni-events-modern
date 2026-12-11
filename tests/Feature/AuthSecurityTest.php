@@ -3,7 +3,10 @@
 namespace Tests\Feature;
 
 use App\Models\User;
+use Illuminate\Auth\Notifications\ResetPassword;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Notification;
+use Illuminate\Support\Facades\Password;
 use Tests\TestCase;
 
 class AuthSecurityTest extends TestCase
@@ -40,5 +43,31 @@ class AuthSecurityTest extends TestCase
     public function test_security_page_needs_a_login(): void
     {
         $this->get('/account/security')->assertRedirect('/login');
+    }
+
+    public function test_a_reset_link_is_emailed(): void
+    {
+        Notification::fake();
+        $user = User::factory()->create();
+
+        $this->post('/forgot-password', ['email' => $user->email]);
+
+        Notification::assertSentTo($user, ResetPassword::class);
+    }
+
+    public function test_password_can_be_reset_with_a_valid_token(): void
+    {
+        $user = User::factory()->create();
+        $token = Password::createToken($user);
+
+        $this->post('/reset-password', [
+            'token' => $token,
+            'email' => $user->email,
+            'password' => 'brand-new-pass1',
+            'password_confirmation' => 'brand-new-pass1',
+        ])->assertRedirect(route('login'));
+
+        $this->post('/login', ['email' => $user->email, 'password' => 'brand-new-pass1']);
+        $this->assertAuthenticatedAs($user);
     }
 }

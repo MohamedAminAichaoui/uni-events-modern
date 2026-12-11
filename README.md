@@ -55,6 +55,7 @@ Password for all accounts: `password`
 
 - **Login** is handled by [Laravel Fortify](https://laravel.com/docs/fortify), limited to **5 attempts per minute** for the same email and IP address. After that the user must wait one minute.
 - **Two-factor authentication (2FA):** every user can switch it on from **Security** in the top menu. It works with any authenticator app (Google Authenticator, Microsoft Authenticator, Authy) and gives 8 one-time recovery codes.
+- **Forgot password:** the login page has a "Forgot your password?" link. It emails a reset link (valid 60 minutes, one request per minute per user), so the `MAIL_*` settings must work.
 - **Password hashing:** passwords are hashed with **Argon2id** (`config/hashing.php`). Old bcrypt passwords still work and are upgraded automatically at the next login. If your PHP has no Argon2 support, add `HASH_DRIVER=bcrypt` to `.env`.
 - Roles (admin, club manager, student) are checked by a middleware on every protected route, and public sign-up always creates a student.
 - After pulling, run `composer install` and `php artisan migrate` (adds the 2FA columns).

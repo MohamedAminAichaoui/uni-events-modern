@@ -34,6 +34,7 @@ return [
 
     'features' => [
         Features::registration(),
+        Features::resetPasswords(),   // "Forgot your password?"
         Features::twoFactorAuthentication([
             'confirm' => true,          // the user must enter a code once before 2FA is switched on
             'confirmPassword' => true,  // asks for the password before changing 2FA settings
